@@ -1,42 +1,28 @@
-import { useState } from "react";
+import * as Yup from "yup";
+import { useForm } from "react-hook-form";
+import { yupResolver } from "@hookform/resolvers/yup";
 
 function Form() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const validationSchema = Yup.object().shape({
+    email: Yup.string().email("Please enter a valid email").required(),
+    password: Yup.string()
+      .required()
+      .matches(/[A-Z]/, "Please enter one capital letter at least")
+      .matches(/[a-z]/, "Please enter one small letter at least")
+      .matches(/[0-9]/, "Please enter one digit at least")
+      .matches(/[^A-Za-z0-9]/, "Please enter one special character at least")
+      .min(8, "Password must be at least 8 characters"),
+  });
 
-  const [emailError, setEmailError] = useState("");
-  const [passwordError, setPasswordError] = useState("");
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({ resolver: yupResolver(validationSchema), mode: "onChange" });
 
-  const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  const validateEmail = (value) => {
-    if (!validEmail.test(value)) {
-      setEmailError("Please enter a valid email");
-    } else {
-      setEmailError("");
-    }
-  };
-
-  const validatePassword = (value) => {
-    if (!/[A-Z]/.test(value)) {
-      setPasswordError("Please enter one capital letter at least");
-    } else if (!/[a-z]/.test(value)) {
-      setPasswordError("Please enter one small letter at least");
-    } else if (!/[0-9]/.test(value)) {
-      setPasswordError("Please enter one digit at least");
-    } else if (!/[^A-Za-z0-9]/.test(value)) {
-      setPasswordError("Please enter one special character at least");
-    } else if (value.length < 8) {
-      setPasswordError("Password must be 8 characters at least");
-    } else {
-      setPasswordError("");
-    }
-  };
-
-  const handleSubmit = () => {
-    if (!emailError && !passwordError) {
-      alert("Form submitted successfully!");
-    }
+  const onSubmit = (data) => {
+    alert("Form submitted successfully!");
+    console.log(data);
   };
 
   return (
@@ -46,29 +32,26 @@ function Form() {
           Sign In
         </h2>
 
-        <form className="space-y-4" onSubmit={handleSubmit}>
+        <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
           <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
               Email
             </label>
             <input
               type="email"
-              className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all 
-                ${
-                  emailError
-                    ? "border-red-500 focus:ring-2 focus:ring-red-500"
-                    : "border-grey-300 focus:ring-indigo-500 focus:border-indigo-500"
-                }`}
               placeholder="your@email.com"
-              value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                validateEmail(e.target.value);
-              }}
+              className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all ${
+                errors.email
+                  ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                  : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+              }`}
+              {...register("email")}
             />
-            {emailError ? (
-              <p className="text-red-500 text-sm mt-1">{emailError}</p>
-            ) : null}
+            {errors.email && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.email.message}
+              </p>
+            )}
           </div>
 
           <div>
@@ -77,22 +60,19 @@ function Form() {
             </label>
             <input
               type="password"
-              className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all
-                ${
-                  passwordError
-                    ? "border-red-500 focus:ring-2 focus:ring-red-500"
-                    : "border-grey-300 focus:ring-indigo-500 focus:border-indigo-500"
-                }`}
               placeholder="••••••••"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                validatePassword(e.target.value);
-              }}
+              className={`w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition-all ${
+                errors.password
+                  ? "border-red-500 focus:ring-2 focus:ring-red-500"
+                  : "border-gray-300 focus:ring-indigo-500 focus:border-indigo-500"
+              }`}
+              {...register("password")}
             />
-            {passwordError ? (
-              <p className="text-red-500 text-sm mt-1">{passwordError}</p>
-            ) : null}
+            {errors.password && (
+              <p className="text-red-500 text-sm mt-1">
+                {errors.password.message}
+              </p>
+            )}
           </div>
 
           <button className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-medium py-2.5 rounded-lg transition-colors">
