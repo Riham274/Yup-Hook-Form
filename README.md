@@ -9,7 +9,7 @@ A modern login form built using **React**, **React Hook Form**, and **Yup**, wit
 - Password checks **dynamically** as you type 🔒
   - Must include **uppercase letter** 🅰️  
   - Must include **lowercase letter** 🔡  
-  - Must include **number** 123️⃣  
+  - Must include **number** 3️⃣  
   - Must include **special character** ✨  
   - At least **8 characters long** 📝  
 - Responsive design using **Tailwind CSS** 🌈  
@@ -18,7 +18,7 @@ A modern login form built using **React**, **React Hook Form**, and **Yup**, wit
 ## 🏃 How to Run
 
 1. Clone this repo :
-   git clone <https://github.com/Riham274/React-Validation-Form.git>
+   git clone <https://github.com/Riham274/Yup-Hook-Form.git>
    
 2. Install dependencies :
  npm install
