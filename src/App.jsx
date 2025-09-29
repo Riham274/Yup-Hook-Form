@@ -1,7 +1,7 @@
-import Form from "./components/Form";
+import SignInForm from "./components/SignInForm";
 
 function App() {
-  return <Form />;
+  return <SignInForm />;
 }
 
 export default App;
